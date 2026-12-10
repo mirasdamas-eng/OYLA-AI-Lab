@@ -149,4 +149,28 @@ const report=document.createElement('article');report.className='card';report.in
 ['PyGame ұғымдары және қозғалыс',[['Сәйкестендіру','Surface, Rect, Event, Clock ұғымдарын экран беті, тікбұрышты аумақ, оқиғаларды өңдеу, уақытты басқару қызметтерімен сәйкестендір.'],['Дұрыс жауап','Терезе өлшемін орнататын команданы таңда: pygame.init(), pygame.display.set_mode((800, 600)), pygame.display.update(), pygame.time.Clock().'],['Қатені түзету','pygame.display.updete() командасын түзет.'],['Кодты толықтыру','import pygame\npygame.init()\nscreen = ______\nscreen.fill((0, 0, 0))\n______\npygame.display.update()\nТерезе өлшемі: 640 × 480. Атауы: Ойын.'],['Шығармашылық тапсырма','Қозғалатын шардың негізгі кодын жаз: терезе өлшемі мен атауы, шарды салу, координатаның өзгеруі.']]],
 ['PyGame модульдері',[['Сәйкестендіру','pygame.display, pygame.image, pygame.event, pygame.time модульдерін терезені басқару, кескінді жүктеу, оқиғаларды өңдеу, уақытпен жұмыс қызметтерімен сәйкестендір.'],['Дұрыс жауап','Терезені орнататын команда: pygame.init(), pygame.display.set_mode(), pygame.draw.rect(), pygame.image.load().'],['Қатені түзету','pygame.display.set_capation("Ойын") командасын түзет.'],['Кодты реттеу','pygame.display.update()\nimport pygame\nscreen = pygame.display.set_mode((640, 480))\npygame.init()\npygame.display.set_caption("Ойын")'],['Нәтижені анықтау','import pygame\npygame.init()\nscreen = pygame.display.set_mode((400, 300))\nscreen.fill((255, 0, 0))\npygame.display.update()\nТерезе түсін анықта.']]],
 ['PyGame командалары және ойын циклі',[['Сәйкестендіру','pygame.init(), pygame.display.set_mode(), pygame.display.set_caption(), pygame.quit() командаларын қызметтерімен сәйкестендір.'],['Дұрыс жауап','Ойын терезесін жасау командасын және кескінді жүктеу командасын ата.'],['Қатені түзету','screen = pygame.display.set_mode(800, 600)\nТерезе өлшемін дұрыс бер.'],['Кодты реттеу','pygame.display.set_caption("Ойын")\npygame.init()\nscreen = pygame.display.set_mode((800, 600))\nimport pygame\npygame.quit()'],['Нәтижені анықтау','import pygame\npygame.init()\nscreen = pygame.display.set_mode((400, 300))\nscreen.fill((0, 255, 0))\npygame.display.update()\npygame.time.wait(2000)\npygame.quit()\nКод нәтижесін сипатта.']]]];variants.forEach(([title,tasks],i)=>{const d=document.createElement('details');d.style.cssText='border:1px solid #c9a65b66;border-radius:12px;padding:16px;margin:12px 0';const h=document.createElement('summary');h.textContent=(i+1)+'-нұсқа · '+title+' · 10 балл';d.append(h);tasks.forEach(([name,body],j)=>{const t=document.createElement('h3');t.textContent=(j+1)+'-тапсырма. '+name+' (2 балл)';const p=document.createElement('pre');p.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;font:inherit';p.textContent=body;d.append(t,p)});const criteria=document.createElement('p');criteria.textContent='Бағалау: әр тапсырманы дұрыс орындау — 2 балл. Жалпы: 10 балл.';d.append(criteria);const b=document.createElement('button');b.textContent='Чек-парақты жүктеу';b.onclick=()=>{const text=title+'\n\n'+tasks.map(([n,t],j)=>(j+1)+'. '+n+' (2 балл)\n'+t).join('\n\n')+'\n\n'+criteria.textContent;const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='pygame-checklist-'+(i+1)+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};d.append(b);card.append(d)});root.append(card)})();
-</script></body></html>
+</script><style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+#student{font-family:Manrope,Arial,sans-serif;color:#eaf1ff;background:#0a1425}
+#student button,#student input,#student select,#student textarea{font-family:inherit}
+#student .sidebar{background:linear-gradient(180deg,#14263f,#0b172a);border-right:1px solid #34445b;padding:22px 14px}
+#student .sidebar .brand{font-size:20px;font-weight:800;letter-spacing:.4px;color:#f3d38a;margin-bottom:26px}
+#student .sidebar button{border-radius:12px;margin:5px 0;padding:13px 15px;font-weight:700;text-align:left;transition:background .2s,transform .2s}
+#student .sidebar button:hover{background:#253c59;transform:translateX(2px)}
+#student .sidebar button.selected{background:linear-gradient(100deg,#e7bc66,#f6dc9a);color:#122138;box-shadow:0 5px 18px #d7aa4926}
+#student .main{padding:clamp(16px,3vw,38px);background:radial-gradient(ellipse at top right,#1a3555 0,transparent 45%),#0a1425}
+#student .panelhero{position:relative;overflow:hidden;border:1px solid #d8b66b55;border-radius:24px;padding:clamp(22px,4vw,42px);background:linear-gradient(115deg,#183451,#14253f 65%,#253c56);box-shadow:0 16px 40px #0003;margin-bottom:22px}
+#student .panelhero h2{font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.25;letter-spacing:-.6px}
+#student .panelhero p{color:#c7d5e8;line-height:1.7}
+#student .card,#student .stat{background:linear-gradient(145deg,#162840,#101e32);border:1px solid #344a65;border-radius:19px;box-shadow:0 8px 25px #0002;padding:22px}
+#student .stat strong{font-size:32px;color:#f2ce81;font-weight:800}
+#student .stat small{color:#b8c8df}
+#student h2,#student h3{font-weight:800}
+#student .gold{background:linear-gradient(110deg,#dcb05a,#f5d990);color:#142138;border:0;border-radius:12px;font-weight:800;padding:12px 20px}
+#student .notice{border-radius:14px;border:1px solid #d8b66b55;background:#192e47;padding:16px}
+#student input,#student select,#student textarea{border-radius:10px;border:1px solid #425976;background:#0d1a2d;color:#eaf1ff}
+#student #practiceStudio textarea{font-family:Consolas,monospace;line-height:1.7}
+#student #practiceStudio canvas{border:1px solid #405774;border-radius:14px}
+#student #student-home .stats{gap:16px}
+@media(max-width:700px){#student .main{padding:12px}#student .card,#student .stat{padding:14px}#student .sidebar{padding:10px}}
+</style></body></html>

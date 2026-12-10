@@ -175,4 +175,28 @@ const report=document.createElement('article');report.className='card';report.in
 @media(max-width:700px){#student .main{padding:12px}#student .card,#student .stat{padding:14px}#student .sidebar{padding:10px}}
 </style><script>
 (()=>{const db=window.oyDb;document.querySelectorAll('[data-view="teacher-live"]').forEach(b=>b.hidden=true);for(const id of ['publishClass','publishLesson']){const e=$(id);if(e)e.hidden=true}const notice=$('cloudNotices');if(notice)notice.closest('article').hidden=true;const home=$('student-home');const card=document.createElement('article');card.className='card';card.innerHTML='<h3>Жеке оқу бағыты</h3><p>Сабақты өз қарқыныңмен, кезең-кезеңімен өт.</p><p id="selfStatus"></p>';home.prepend(card);let busy=false;window.oySelfPaced=async()=>{if(!db||busy||currentRole!=='student')return;busy=true;try{const {data,error}=await db.rpc('open_self_paced');$('selfStatus').textContent=error?'Синхрондау қатесі: '+error.message:data?'Нәтижелер мұғалімге жіберіледі.':'Оқуға болады. Нәтижелер мұғалімге жіберілуі үшін сыныпқа тіркеліңіз.';if(data){window.oySetLesson(data);const {data:r}=await db.from('lesson_results').select('progress,quiz,lab').eq('lesson_id',data).maybeSingle();if(r){save('stages',Array.from({length:Math.floor(r.progress/20)},(_,i)=>i));save('quizScore',r.quiz);save('practicePoints',r.lab?.points||0);save('practiceErrors',r.lab?.errors||0);save('practiceDetails',r.lab?.details||[]);currentStage=Math.min(4,stages().length)}updateProgress()}}finally{busy=false}};const old=show;show=function(id){if(currentRole==='student'){if(id==='student-test'&&!stages().includes(3))id='student-lesson';if(id==='student-lab'&&!stages().includes(0))id='student-lesson';if(id==='student-lesson')currentStage=Math.min(4,stages().length)}return old(id)};})();
-</script></body></html>
+</script><style>
+500;600;700;800&display=swap');
+#teacher{font-family:Manrope,Arial,sans-serif;color:#eaf1ff;background:#0a1425}
+#teacher button,#teacher input,#teacher select,#teacher textarea{font-family:inherit}
+#teacher .sidebar{background:linear-gradient(180deg,#14263f,#0b172a);border-right:1px solid #34445b;padding:22px 14px}
+#teacher .sidebar .brand{font-size:20px;font-weight:800;letter-spacing:.4px;color:#f3d38a;margin-bottom:26px}
+#teacher .sidebar button{border-radius:12px;margin:5px 0;padding:13px 15px;font-weight:700;text-align:left;transition:background .2s,transform .2s}
+#teacher .sidebar button:hover{background:#253c59;transform:translateX(2px)}
+#teacher .sidebar button.selected{background:linear-gradient(100deg,#e7bc66,#f6dc9a);color:#122138;box-shadow:0 5px 18px #d7aa4926}
+#teacher .main{padding:clamp(16px,3vw,38px);background:radial-gradient(ellipse at top right,#1a3555 0,transparent 45%),#0a1425}
+#teacher .panelhero{position:relative;overflow:hidden;border:1px solid #d8b66b55;border-radius:24px;padding:clamp(22px,4vw,42px);background:linear-gradient(115deg,#183451,#14253f 65%,#253c56);box-shadow:0 16px 40px #0003;margin-bottom:22px}
+#teacher .panelhero h2{font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.25;letter-spacing:-.6px}
+#teacher .panelhero p{color:#c7d5e8;line-height:1.7}
+#teacher .card,#teacher .stat{background:linear-gradient(145deg,#162840,#101e32);border:1px solid #344a65;border-radius:19px;box-shadow:0 8px 25px #0002;padding:22px}
+#teacher .stat strong{font-size:32px;color:#f2ce81;font-weight:800}
+#teacher .stat small{color:#b8c8df}
+#teacher h2,#teacher h3{font-weight:800}
+#teacher .gold{background:linear-gradient(110deg,#dcb05a,#f5d990);color:#142138;border:0;border-radius:12px;font-weight:800;padding:12px 20px}
+#teacher .notice{border-radius:14px;border:1px solid #d8b66b55;background:#192e47;padding:16px}
+#teacher input,#teacher select,#teacher textarea{border-radius:10px;border:1px solid #425976;background:#0d1a2d;color:#eaf1ff}
+#teacher #practiceStudio textarea{font-family:Consolas,monospace;line-height:1.7}
+#teacher #practiceStudio canvas{border:1px solid #405774;border-radius:14px}
+#teacher #teacher-home .stats{gap:16px}
+@media(max-width:700px){#teacher .main{padding:12px}#teacher .card,#teacher .stat{padding:14px}#teacher .sidebar{padding:10px}}
+#teacher table{width:100%;border-collapse:collapse;font-size:14px}#teacher th,#teacher td{padding:12px;border-bottom:1px solid #344a65;text-align:left}#teacher th{color:#f2ce81;background:#14263f}#teacher details{border-radius:14px}#teacher .card p{line-height:1.65}#teacher input,#teacher select,#teacher textarea{padding:10px}#teacher [data-view="teacher-live"][hidden]{display:none!important}</style></body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OYLA Reflection Quest</title>
+<style>
+:root{--gold:#f6c84f;--navy:#06142c;--panel:#0d2147;--text:#f6f8ff;--muted:#9fb0cf}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#020817;color:var(--text);font-family:Arial,Helvetica,sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}.game{width:min(100vw,177.777vh);aspect-ratio:16/9;position:relative;overflow:hidden;background:radial-gradient(circle at 78% 12%,#173d80 0,transparent 32%),linear-gradient(#071735,#0c2b57 62%,#07152f)}
+.hud{position:absolute;z-index:6;top:2.5%;left:2.5%;right:2.5%;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:clamp(20px,2vw,34px)}.brand .logo{width:54px;height:54px;border:3px solid var(--gold);border-radius:15px;display:grid;place-items:center;background:#0c244e;font-size:28px;box-shadow:0 0 25px #f6c84f33}.brand span{color:var(--gold)}
+.stats{display:flex;gap:10px}.chip{background:#071a39dd;border:1px solid #ffffff22;border-radius:14px;padding:9px 14px;min-width:115px;text-align:center}.chip strong{display:block;color:var(--gold);font-size:21px}
+.title{position:absolute;z-index:5;top:12%;left:0;right:0;text-align:center}.title h1{margin:0;font-size:clamp(30px,3vw,52px);letter-spacing:.5px}.title p{margin:7px 0;color:var(--muted);font-size:clamp(14px,1.15vw,20px)}
+canvas{position:absolute;inset:0;width:100%;height:100%}.help{position:absolute;z-index:7;left:2.5%;bottom:2.5%;background:#0005;border:1px solid #ffffff1c;border-radius:12px;padding:9px 12px;color:#d6e0f3;font-size:14px}
+.progress{position:absolute;z-index:7;right:2.5%;bottom:2.5%;width:28%}.bar{height:10px;border-radius:99px;background:#ffffff13;overflow:hidden;border:1px solid #ffffff18}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),#ffe9a1);transition:.3s}.progress small{display:block;text-align:right;color:var(--muted);margin-top:6px}
+.modal,.end{position:absolute;z-index:20;inset:0;display:none;align-items:center;justify-content:center;background:#020817c9;backdrop-filter:blur(8px)}.card{width:min(760px,80%);background:linear-gradient(#112a5d,#091c3d);border:1px solid #f6c84f70;border-radius:26px;padding:28px;box-shadow:0 25px 80px #0008,0 0 28px #f6c84f16}.tag{display:inline-block;padding:7px 11px;border-radius:999px;background:#f6c84f1f;border:1px solid #f6c84f55;color:var(--gold);font-weight:800}.q{font-size:clamp(24px,2.2vw,38px);font-weight:900;margin:18px 0}.opts{display:grid;gap:12px}.opt{cursor:pointer;text-align:left;border:1px solid #ffffff22;background:#102d61;color:#fff;padding:15px 18px;border-radius:16px;font-size:18px;transition:.18s}.opt:hover{transform:translateY(-2px);border-color:var(--gold);box-shadow:0 8px 26px #0005}.hint{margin-top:16px;color:var(--muted);font-size:14px}.end .card{text-align:center}.end h2{font-size:42px;color:var(--gold);margin:8px 0}.summary{text-align:left;background:#071a39;border-radius:18px;padding:18px;line-height:1.5;margin:18px 0;max-height:330px;overflow:auto}.btn{border:0;border-radius:14px;padding:13px 22px;background:linear-gradient(90deg,#efbb35,#ffe08a);font-weight:900;color:#10203e;font-size:17px;cursor:pointer}
+.mobile{display:none;position:absolute;z-index:8;bottom:7%;left:2%;right:2%;justify-content:space-between;pointer-events:none}.mgrp{display:flex;gap:10px}.mbtn{pointer-events:auto;width:58px;height:58px;border-radius:50%;border:1px solid #ffffff24;background:#071a39cc;color:#fff;font-size:24px}
+@media(max-width:900px){.mobile{display:flex}.help{display:none}.progress{width:34%}.chip{min-width:88px;padding:7px 10px}}
+</style>
+</head>
+<body><div class="game">
+<div class="hud"><div class="brand"><div class="logo">🎮</div><div>OYLA <span>REFLECTION QUEST</span></div></div><div class="stats"><div class="chip">⭐ Ұпай<strong id="score">0</strong></div><div class="chip">🪙 Тиын<strong id="coins">0/4</strong></div></div></div>
+<div class="title"><h1>Pygame сабағына рефлексия</h1><p>Тиындарды жинап, әр сұраққа өз ойыңды таңда</p></div>
+<canvas id="c" width="1600" height="900"></canvas>
+<div class="help">← → немесе A / D — қозғалу · Space — секіру</div>
+<div class="progress"><div class="bar"><div class="fill" id="fill"></div></div><small id="pt">0 / 4 сұрақ аяқталды</small></div>
+<div class="mobile"><div class="mgrp"><button class="mbtn" id="left">←</button><button class="mbtn" id="right">→</button></div><button class="mbtn" id="jump">↑</button></div>
+<div class="modal" id="modal"><div class="card"><span class="tag" id="tag"></span><div class="q" id="q"></div><div class="opts" id="opts"></div><div class="hint">Мұнда дұрыс не қате жауап жоқ — өз пікіріңді таңда.</div></div></div>
+<div class="end" id="end"><div class="card"><div style="font-size:64px">🏆</div><h2>Рефлексия аяқталды!</h2><p style="color:#cad6ed;font-size:18px">Сен сабақ бойынша өз ойыңды белгіледің.</p><div class="summary" id="summary"></div><button class="btn" onclick="location.reload()">Қайта ойнау</button></div></div>
+</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),W=1600,H=900,G=720;
+const p={x:110,y:G-72,w:48,h:72,vx:0,vy:0,on:true}; const keys={}; let paused=false,score=0,answered=0,last=0; const answers=[];
+const qs=[
+{q:'Бүгінгі сабақ саған қаншалықты түсінікті болды?',o:['Өте түсінікті болды','Көбін түсіндім','Әлі де қайталау керек']},
+{q:'Pygame бойынша қай бөлігі саған көбірек ұнады?',o:['Ойын кейіпкерін басқару','Тиындар мен ұпай жүйесі','Сұрақтар мен тапсырмалар']},
+{q:'Сабақта саған не қиындау болды?',o:['Код жазу','Ойын логикасын түсіну','Қиындық болмады']},
+{q:'Келесі сабақта нені көбірек жасағың келеді?',o:['Жаңа деңгей жасау','Қарсылас пен кедергі қосу','Өз ойынымды толық жасау']}
+];
+const coins=[{x:340,y:G-88},{x:690,y:G-132},{x:1040,y:G-88},{x:1370,y:G-145}].map(v=>({...v,r:22,done:false}));
+const plats=[{x:585,y:650,w:210,h:22},{x:1240,y:630,w:220,h:22}];
+function bg(){let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#071936');g.addColorStop(1,'#0a2d58');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='#0b1b3d';x.beginPath();x.moveTo(0,650);x.lineTo(240,440);x.lineTo(460,650);x.lineTo(710,405);x.lineTo(950,650);x.lineTo(1200,455);x.lineTo(1450,650);x.lineTo(1600,520);x.lineTo(1600,G);x.lineTo(0,G);x.closePath();x.fill();x.fillStyle='#163968';x.fillRect(0,G,W,H-G);x.fillStyle='#2f79a8';x.fillRect(0,G,W,12);for(let xx=0;xx<W;xx+=55){x.fillStyle='#1b4a75';x.fillRect(xx,G+28,26,16)}plats.forEach(a=>{x.fillStyle='#2b668b';x.fillRect(a.x,a.y,a.w,a.h);x.fillStyle='#f6c84f';x.fillRect(a.x,a.y,a.w,5)})}
+function coin(o,i){if(o.done)return;let s=1+Math.sin(performance.now()/180+i)*.08;x.save();x.translate(o.x,o.y);x.scale(s,s);x.shadowColor='#f6c84f';x.shadowBlur=25;x.fillStyle='#f7c842';x.beginPath();x.arc(0,0,o.r,0,Math.PI*2);x.fill();x.shadowBlur=0;x.strokeStyle='#ffe99a';x.lineWidth=5;x.stroke();x.fillStyle='#18365f';x.font='bold 28px Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('?',0,1);x.restore()}
+function player(){x.fillStyle='#0004';x.beginPath();x.ellipse(p.x+24,G+4,34,9,0,0,Math.PI*2);x.fill();x.fillStyle='#163c7c';x.fillRect(p.x+8,p.y+28,32,34);x.fillStyle='#f6c84f';x.fillRect(p.x+10,p.y+32,28,8);x.fillStyle='#f0c19f';x.beginPath();x.arc(p.x+24,p.y+18,18,0,Math.PI*2);x.fill();x.fillStyle='#171824';x.beginPath();x.arc(p.x+24,p.y+14,18,Math.PI,Math.PI*2);x.fill();x.fillStyle='#10162b';x.fillRect(p.x+17,p.y+18,3,3);x.fillRect(p.x+28,p.y+18,3,3);x.fillStyle='#0c1d3d';x.fillRect(p.x+10,p.y+62,12,10);x.fillRect(p.x+27,p.y+62,12,10)}
+function hit(r,c){let nx=Math.max(r.x,Math.min(c.x,r.x+r.w)),ny=Math.max(r.y,Math.min(c.y,r.y+r.h));let dx=c.x-nx,dy=c.y-ny;return dx*dx+dy*dy<(c.r+8)*(c.r+8)}
+function openQ(i){paused=true;modal.style.display='flex';tag.textContent=(i+1)+'-сұрақ';q.textContent=qs[i].q;opts.innerHTML='';qs[i].o.forEach(t=>{let b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>ans(i,t);opts.appendChild(b)})}
+function ans(i,t){answers.push({i,q:qs[i].q,a:t});coins[i].done=true;answered++;score+=100;document.getElementById('score').textContent=score;document.getElementById('coins').textContent=answered+'/4';fill.style.width=(answered*25)+'%';pt.textContent=answered+' / 4 сұрақ аяқталды';modal.style.display='none';paused=false;if(answered===4)setTimeout(endGame,450)}
+function endGame(){parent.postMessage({type:'oyla-reflection',mark:3-qs[0].o.indexOf(answers.find(a=>a.i===0).a)},location.origin);paused=true;end.style.display='flex';summary.innerHTML=answers.map((a,i)=>`<b>${i+1}. ${a.q}</b><br><span style="color:#f6c84f">${a.a}</span>`).join('<br><br>')}
+function update(dt){if(paused)return;let sp=330;p.vx=0;if(keys.ArrowLeft||keys.a||keys.A)p.vx=-sp;if(keys.ArrowRight||keys.d||keys.D)p.vx=sp;p.vy+=1100*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.y+p.h>=G){p.y=G-p.h;p.vy=0;p.on=true}else p.on=false;plats.forEach(a=>{if(p.vy>=0&&p.x+p.w>a.x&&p.x<a.x+a.w&&p.y+p.h>=a.y&&p.y+p.h<=a.y+30){p.y=a.y-p.h;p.vy=0;p.on=true}});p.x=Math.max(0,Math.min(W-p.w,p.x));coins.forEach((o,i)=>{if(!paused&&!o.done&&hit(p,o))openQ(i)})}
+function draw(){bg();coins.forEach(coin);player();x.fillStyle='#ffffffbb';x.font='bold 18px Arial';x.textAlign='center';coins.forEach((o,i)=>{if(!o.done)x.fillText((i+1)+'-рефлексия',o.x,o.y-42)})}
+function loop(t){let dt=Math.min((t-last)/1000||0,.03);last=t;update(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener('keydown',e=>{keys[e.key]=true;if((e.code==='Space'||e.key==='ArrowUp')&&p.on&&!paused){p.vy=-510;p.on=false}});addEventListener('keyup',e=>keys[e.key]=false);
+function hold(el,key){el.onpointerdown=()=>keys[key]=true;el.onpointerup=()=>keys[key]=false;el.onpointerleave=()=>keys[key]=false}hold(left,'ArrowLeft');hold(right,'ArrowRight');jump.onpointerdown=()=>{if(p.on&&!paused){p.vy=-510;p.on=false}};
+</script></body></html>
